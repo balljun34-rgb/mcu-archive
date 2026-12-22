@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCU ARCHIVE | Team Liquid Edition (2008–2026)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt (Thai) + Barlow Condensed / Rajdhani (Esports Display) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Prompt:wght@300;400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                fontFamily: {
+                    sans: ['Prompt', 'sans-serif'],
+                    display: ['Barlow Condensed', 'sans-serif'],
+                    tech: ['Rajdhani', 'sans-serif'],
+                },
+                colors: {
+                    liquid: {
+                        bg: '#09090B',          // ดำคาร์บอนหลัก
+                        surface: '#121216',     // ดำเทาส่วนรอง
+                        card: '#16161D',        // พื้นหลังการ์ด
+                        cardHover: '#221418',   // การ์ดตอนชี้เมาส์
+                        border: '#3A1C21',      // ขอบแดงเข้ม
+                        cyan: '#E62429',        // แดง Marvel หลัก
+                        blue: '#FF3B3F',        // แดงสว่างสำหรับแสง/ปุ่มเน้น
+                        gold: '#F5B841',        // ทองคงไว้
+                        muted: '#A1A1AA',       // ตัวหนังสือเทาอ่อน
+                    }
+                }
+            }
+        }
+    }
+</script>
+<style>
+    body {
+        background-color: #09090B;
+        color: #FFFFFF;
+        scroll-behavior: smooth;
+        background-image:
+            radial-gradient(circle at 15% 0%, rgba(230, 36, 41, 0.14) 0%, transparent 45%),
+            radial-gradient(circle at 85% 20%, rgba(255, 59, 63, 0.08) 0%, transparent 40%);
+        background-attachment: fixed;
+    }
+
+    /* Esports Sharp Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #09090B; }
+    ::-webkit-scrollbar-thumb { background: #3A1C21; border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: #E62429; }
+
+    /* Tech Grid Background Overlay */
+    .bg-tech-grid {
+        background-size: 36px 36px;
+        background-image:
+            linear-gradient(to right, rgba(230, 36, 41, 0.12) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(230, 36, 41, 0.12) 1px, transparent 1px);
+    }
+
+    /* Corner Brackets & Hover Glow */
+    .tl-card {
+        position: relative;
+        background-color: #16161D;
+        border: 1px solid #3A1C21;
+        border-radius: 4px;
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tl-card::before, .tl-card::after {
+        content: '';
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        border-color: transparent;
+        transition: all 0.25s ease;
+        pointer-events: none;
+        z-index: 10;
+    }
+    .tl-card::before {
+        top: -1px; left: -1px;
+        border-top: 2px solid transparent;
+        border-left: 2px solid transparent;
+    }
+    .tl-card::after {
+        bottom: -1px; right: -1px;
+        border-bottom: 2px solid transparent;
+        border-right: 2px solid transparent;
+    }
+    .tl-card:hover {
+        border-color: #E62429;
+        background-color: #221418;
+        box-shadow: 0 0 22px rgba(230, 36, 41, 0.28);
+        transform: translateY(-3px);
+    }
+    .tl-card:hover::before {
+        border-top-color: #FF3B3F;
+        border-left-color: #FF3B3F;
+    }
+    .tl-card:hover::after {
+        border-bottom-color: #FF3B3F;
+        border-right-color: #FF3B3F;
+    }
+
+    .clip-chamfer {
+        clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .line-clamp-3 {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-liquid-cyan selection:text-liquid-bg">
+
+    <!-- Header / Navigation Bar (Team Liquid Style) -->
+    <header class="sticky top-0 z-40 bg-liquid-bg/95 backdrop-blur-md border-b border-liquid-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between py-3 gap-3">
+                
+                <!-- Top Row on Mobile: Brand + Search Toggle -->
+                <div class="flex items-center justify-between gap-4">
+                    <!-- Brand Logo -->
+                    <a href="#" onclick="switchView('franchises'); return false;" class="flex items-center gap-3 group shrink-0">
+                        <div class="relative w-10 h-10 bg-gradient-to-br from-liquid-cyan to-liquid-blue rounded flex items-center justify-center shadow-[0_0_15px_rgba(0,168,232,0.35)] group-hover:shadow-[0_0_25px_rgba(0,168,232,0.6)] transition-all">
+                            <i class="fa-solid fa-shield-halved text-liquid-bg text-xl"></i>
+                            <div class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-white rounded-sm"></div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline gap-1.5">
+                                <span class="font-display font-extrabold text-2xl tracking-wider text-white leading-none">MCU</span>
+                                <span class="font-display font-bold text-2xl tracking-wider text-liquid-cyan leading-none">ARCHIVE</span>
+                            </div>
+                            <p class="font-tech text-[11px] font-semibold tracking-[0.22em] text-liquid-muted uppercase leading-none mt-1">
+                                TIMELINE 2008 – 2026
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Mobile Counter -->
+                    <span id="mobileResultBadge" class="lg:hidden font-tech font-bold text-xs px-2.5 py-1 rounded bg-liquid-card border border-liquid-border text-liquid-cyan">
+                        39 FILMS
+                    </span>
+                </div>
+
+                <!-- Navigation Modes (Team Liquid Nav Tabs) -->
+                <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto hide-scrollbar py-1">
+                    <button data-view="franchises" class="nav-tab shrink-0 px-4 py-2 rounded text-xs sm:text-sm font-tech font-bold tracking-wider uppercase transition-all flex items-center gap-2 border border-liquid-cyan bg-liquid-cyan/15 text-white shadow-[0_0_12px_rgba(0,168,232,0.2)]">
+                        <i class="fa-solid fa-diagram-project text-liquid-cyan"></i>
+                        <span>FRANCHISES <span class="hidden sm:inline font-sans font-normal text-[11px] text-liquid-muted ml-0.5">(ภาคต่อ)</span></span>
+                    </button>
+                    <button data-view="all" class="nav-tab shrink-0 px-4 py-2 rounded text-xs sm:text-sm font-tech font-bold tracking-wider uppercase transition-all flex items-center gap-2 border border-transparent text-liquid-muted hover:text-white hover:bg-liquid-card">
+                        <i class="fa-solid fa-grip"></i>
+                        <span>ALL MOVIES <span class="hidden sm:inline font-sans font-normal text-[11px] opacity-75 ml-0.5">(ทั้งหมด)</span></span>
+                    </button>
+                    <button data-view="timeline" class="nav-tab shrink-0 px-4 py-2 rounded text-xs sm:text-sm font-tech font-bold tracking-wider uppercase transition-all flex items-center gap-2 border border-transparent text-liquid-muted hover:text-white hover:bg-liquid-card">
+                        <i class="fa-solid fa-timeline"></i>
+                        <span>TIMELINE <span class="hidden sm:inline font-sans font-normal text-[11px] opacity-75 ml-0.5">(เส้นเวลา)</span></span>
+                    </button>
+                </nav>
+
+                <!-- Search Bar -->
+                <div class="relative w-full lg:w-72 xl:w-80 shrink-0">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-liquid-cyan text-xs"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="ค้นหาหนัง, นักแสดง, ปี, แฟรนไชส์..." 
+                        class="w-full bg-liquid-surface border border-liquid-border text-white text-sm rounded pl-9 pr-9 py-2 focus:outline-none focus:border-liquid-cyan focus:ring-1 focus:ring-liquid-cyan transition-all placeholder:text-liquid-muted/60"
+                    >
+                    <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-liquid-muted hover:text-white p-1" title="ล้างคำค้นหา">
+                        <i class="fa-solid fa-xmark text-xs"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (Team Liquid Inspired Banner) -->
+    <section class="relative overflow-hidden border-b border-liquid-border bg-liquid-surface bg-tech-grid">
+        <div class="absolute inset-0 bg-gradient-to-r from-liquid-bg via-liquid-bg/85 to-transparent pointer-events-none"></div>
+        <div class="absolute -right-24 -top-24 w-96 h-96 bg-liquid-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-liquid-cyan/10 border-l-2 border-liquid-cyan text-liquid-cyan font-tech font-bold text-xs tracking-widest uppercase mb-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-liquid-cyan animate-pulse"></span>
+                        MARVEL CINEMATIC UNIVERSE • 2008 – 2026
+                    </div>
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white uppercase leading-[0.95] mb-3">
+                        MCU <span class="text-liquid-cyan">UNIVERSE</span> GUIDE
+                    </h1>
+                    <p class="text-liquid-muted text-sm sm:text-base leading-relaxed font-light max-w-xl">
+                        ทำเนียบภาพยนตร์จักรวาล Marvel ครบทั้ง <span class="text-white font-medium">39 เรื่อง</span> เรียงลำดับตั้งแต่จุดเริ่มต้นสู่ศึก Multiverse Saga พร้อมระบบจัดกลุ่ม <span class="text-liquid-cyan font-medium">แฟรนไชส์ & ภาคต่อ</span> ดูความเชื่อมโยงได้ในคลิกเดียว
+                    </p>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 mt-6">
+                        <button onclick="switchView('franchises'); scrollToMain();" class="px-5 py-2.5 bg-liquid-cyan hover:bg-liquid-blue text-liquid-bg font-tech font-bold text-sm tracking-wider uppercase rounded transition-all flex items-center gap-2 shadow-[0_0_20px_rgba(0,168,232,0.35)]">
+                            <i class="fa-solid fa-diagram-project"></i> ดูแฟรนไชส์ & ภาคต่อ
+                        </button>
+                        <button onclick="switchView('all'); scrollToMain();" class="px-5 py-2.5 bg-transparent hover:bg-liquid-card text-white border border-liquid-border hover:border-liquid-cyan font-tech font-bold text-sm tracking-wider uppercase rounded transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-film"></i> ดูหนังทั้งหมด 39 เรื่อง
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Esports Style Stats Panel -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+                    <div class="bg-liquid-card/90 border border-liquid-border rounded p-3 sm:p-4 text-center min-w-[90px] sm:min-w-[110px]">
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-white leading-none">39</div>
+                        <div class="font-tech text-[11px] font-bold tracking-wider text-liquid-cyan uppercase mt-1">MOVIES</div>
+                    </div>
+                    <div class="bg-liquid-card/90 border border-liquid-border rounded p-3 sm:p-4 text-center min-w-[90px] sm:min-w-[110px]">
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-white leading-none">10</div>
+                        <div class="font-tech text-[11px] font-bold tracking-wider text-liquid-cyan uppercase mt-1">SERIES</div>
+                    </div>
+                    <div class="bg-liquid-card/90 border border-liquid-border rounded p-3 sm:p-4 text-center min-w-[90px] sm:min-w-[110px]">
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-white leading-none">6</div>
+                        <div class="font-tech text-[11px] font-bold tracking-wider text-liquid-cyan uppercase mt-1">PHASES</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sub-Filter Bar (Visible for ALL MOVIES & TIMELINE) -->
+    <div id="subFilterBar" class="hidden border-b border-liquid-border bg-liquid-bg/80 backdrop-blur-sm sticky top-[116px] lg:top-[65px] z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
+            <div id="phaseFilters" class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar w-full">
+                <button data-phase="all" class="phase-btn active shrink-0 px-3.5 py-1 rounded-sm text-xs font-tech font-bold tracking-wider uppercase transition-all bg-liquid-cyan text-liquid-bg">
+                    ALL PHASES
+                </button>
+                <button data-phase="1" class="phase-btn shrink-0 px-3.5 py-1 rounded-sm text-xs font-tech font-bold tracking-wider uppercase transition-all bg-liquid-card text-liquid-muted border border-liquid-border hover:border-liquid-cyan hover:text-white">
+                    PHASE 1
+                </button>
+                <button data-phase="2" class="phase-btn shrink-0 px-3.5 py-1 rounded-sm text-xs font-tech font-bold tracking-wider uppercase transition-all bg-liquid-card text-liquid-muted border border-liquid-border hover:border-liquid-cyan hover:text-white">
+                    PHASE 2
+                </button>
+                <button data-phase="3" class="phase-btn shrink-0 px-3.5 py-1 rounded-sm text-xs font-tech font-bold tracking-wider uppercase transition-all bg-liquid-card text-liquid-muted border border-liquid-border hover:border-liquid-cyan hover:text-white">
+                    PHASE 3
+                </button>
+                <button data-phase="4" class="phase-btn shrink-0 px-3.5 py-1 rounded-sm text-xs font-tech font-bold tracking-wider uppercase transition-all bg-liquid-card text-liquid-muted border border-liquid-border hover:border-liquid-cyan hover:text-white">
+                    PHASE 4
+                </button>
+                <button data-phase="5" class="phase-btn shrink-0 px-3.5 py-1 rounded-sm text-xs font-tech font-bold tracking-wider uppercase transition-all bg-liquid-card text-liquid-muted border border-liquid-border hover:border-liquid-cyan hover:text-white">
+                    PHASE 5
+                </button>
+                <button data-phase="6" class="phase-btn shrink-0 px-3.5 py-1 rounded-sm text-xs font-tech font-bold tracking-wider uppercase transition-all bg-liquid-card text-liquid-muted border border-liquid-border hover:border-liquid-cyan hover:text-white">
+                    PHASE 6
+                </button>
+            </div>
+            <span id="desktopResultCount" class="hidden sm:inline-block shrink-0 font-tech font-bold text-xs tracking-wider text-liquid-muted uppercase">
+                SHOWING 39 / 39
+            </span>
+        </div>
+    </div>
+
+    <!-- Main Dynamic Content -->
+    <main id="mainContent" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-20 text-center bg-liquid-surface border border-liquid-border rounded">
+            <i class="fa-solid fa-satellite-dish text-4xl text-liquid-cyan/50 mb-4"></i>
+            <h3 class="font-display text-2xl font-bold text-white uppercase tracking-wide mb-1">ไม่พบข้อมูลภาพยนตร์</h3>
+            <p class="text-sm text-liquid-muted mb-5">ลองค้นหาด้วยชื่อภาษาอังกฤษ, ภาษาไทย, ชื่อนักแสดง หรือปีที่ฉายใหม่อีกครั้ง</p>
+            <button onclick="resetAll()" class="px-5 py-2 bg-liquid-cyan hover:bg-liquid-blue text-liquid-bg font-tech font-bold text-xs tracking-wider uppercase rounded transition-colors">
+                รีเซ็ตการค้นหาทั้งหมด
+            </button>
+        </div>
+
+        <!-- View Container -->
+        <div id="viewContainer"></div>
+    </main>
+
+    <!-- Movie Detail Modal (Sharp Team Liquid Style) -->
+    <div id="movieModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
+        <div id="modalBackdrop" class="absolute inset-0 bg-liquid-bg/85 backdrop-blur-sm"></div>
+        
+        <div class="relative bg-liquid-surface border border-liquid-cyan/60 rounded w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-[0_0_50px_rgba(0,168,232,0.2)] modal-animate">
+            <!-- Modal Header -->
+            <div class="relative p-6 sm:p-7 bg-gradient-to-br from-liquid-card via-liquid-surface to-liquid-bg border-b border-liquid-border">
+                <button id="closeModalBtn" class="absolute top-4 right-4 w-9 h-9 rounded bg-liquid-bg/80 border border-liquid-border hover:border-liquid-cyan text-liquid-muted hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span id="modalOrderBadge" class="font-tech font-bold text-xs px-2.5 py-0.5 rounded-sm bg-liquid-cyan text-liquid-bg uppercase">#01</span>
+                    <span id="modalPhaseBadge" class="font-tech font-bold text-xs px-2.5 py-0.5 rounded-sm bg-liquid-card text-liquid-cyan border border-liquid-cyan/40 uppercase">PHASE 1</span>
+                    <span id="modalFranchiseBadge" class="font-sans text-xs px-2.5 py-0.5 rounded-sm bg-liquid-bg text-liquid-gold border border-liquid-gold/30 font-medium">
+                        ภาคที่ 1 จาก 3 ใน Iron Man Series
+                    </span>
+                </div>
+
+                <h2 id="modalTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-white uppercase tracking-wide leading-none pr-10">Iron Man</h2>
+                <p id="modalTitleTh" class="text-liquid-muted text-sm sm:text-base mt-1.5 font-normal">มหาประลัยคนเกราะเหล็ก</p>
+
+                <div class="flex flex-wrap items-center gap-4 mt-4 text-xs sm:text-sm text-liquid-muted font-tech font-semibold tracking-wide">
+                    <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar text-liquid-cyan"></i> <span id="modalDate">2 พ.ค. 2008</span></span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-clapperboard text-liquid-cyan"></i> <span id="modalDirector">Jon Favreau</span></span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-globe text-liquid-cyan"></i> <span id="modalSaga">The Infinity Saga</span></span>
+                </div>
+            </div>
+
+            <!-- Modal Scrollable Content -->
+            <div class="p-6 sm:p-7 overflow-y-auto space-y-6">
+                <!-- Synopsis -->
+                <div>
+                    <h3 class="font-tech font-bold text-xs tracking-[0.2em] text-liquid-cyan uppercase mb-2 flex items-center gap-2">
+                        <span class="w-4 h-0.5 bg-liquid-cyan"></span> เรื่องย่อ (SYNOPSIS)
+                    </h3>
+                    <p id="modalSynopsis" class="text-zinc-200 text-sm sm:text-base leading-relaxed font-light"></p>
+                </div>
+
+                <!-- Cast List -->
+                <div>
+                    <h3 class="font-tech font-bold text-xs tracking-[0.2em] text-liquid-cyan uppercase mb-3 flex items-center gap-2">
+                        <span class="w-4 h-0.5 bg-liquid-cyan"></span> ทีมนักแสดงหลัก (MAIN CAST)
+                    </h3>
+                    <div id="modalCast" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </div>
+            </div>
+
+            <!-- Modal Navigation Footer (Sequel Jump + Global Timeline Jump) -->
+            <div class="bg-liquid-bg border-t border-liquid-border p-4 sm:px-7 flex flex-col gap-3">
+                <!-- Sequel Quick Navigation -->
+                <div id="sequelNavRow" class="hidden grid grid-cols-2 gap-3">
+                    <button id="prevSequelBtn" class="px-3 py-2 rounded border border-liquid-border bg-liquid-card hover:border-liquid-cyan text-left transition-all disabled:opacity-30 disabled:pointer-events-none flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="font-tech text-[10px] font-bold tracking-widest text-liquid-cyan uppercase">« PREV SEQUEL</div>
+                            <div id="prevSequelTitle" class="text-xs text-white truncate">ภาคก่อนหน้า</div>
+                        </div>
+                    </button>
+                    <button id="nextSequelBtn" class="px-3 py-2 rounded border border-liquid-border bg-liquid-card hover:border-liquid-cyan text-right transition-all disabled:opacity-30 disabled:pointer-events-none flex items-center justify-end gap-2">
+                        <div class="min-w-0">
+                            <div class="font-tech text-[10px] font-bold tracking-widest text-liquid-cyan uppercase">NEXT SEQUEL »</div>
+                            <div id="nextSequelTitle" class="text-xs text-white truncate">ภาคถัดไป</div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Global Timeline Prev/Next -->
+                <div class="flex items-center justify-between pt-2 border-t border-liquid-border/50 text-xs">
+                    <button id="prevGlobalBtn" class="flex items-center gap-1.5 text-liquid-muted hover:text-liquid-cyan font-tech font-bold uppercase tracking-wider disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <i class="fa-solid fa-chevron-left text-[10px]"></i> เรียงตามวันฉาย: ก่อนหน้า
+                    </button>
+                    <button id="nextGlobalBtn" class="flex items-center gap-1.5 text-liquid-muted hover:text-liquid-cyan font-tech font-bold uppercase tracking-wider disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        เรียงตามวันฉาย: ถัดไป <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-liquid-border bg-liquid-bg py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-shield-halved text-liquid-cyan text-lg"></i>
+                <span class="font-display font-bold tracking-wider text-white text-lg">MCU <span class="text-liquid-cyan">ARCHIVE</span></span>
+                <span class="text-liquid-border">|</span>
+                <span class="text-xs text-liquid-muted font-tech uppercase tracking-wider">Esports Inspired UI</span>
+            </div>
+            <p class="text-xs text-liquid-muted/80">
+                รวบรวมข้อมูลภาพยนตร์ Marvel Cinematic Universe ทั้ง 39 เรื่อง (2008 – 2026)
+            </p>
+        </div>
+    </footer>
+
+    <!-- Application Data & Logic -->
+    <script>
+        // Franchise Metadata (Ordered for Display in FRANCHISES View)
+        const franchiseDefinitions = [
+            { id: 'iron-man', name: 'IRON MAN SERIES', nameTh: 'ไอรอนแมน', icon: 'fa-solid fa-bolt', accent: 'from-red-500/20 to-liquid-card' },
+            { id: 'captain-america', name: 'CAPTAIN AMERICA SERIES', nameTh: 'กัปตันอเมริกา', icon: 'fa-solid fa-shield-halved', accent: 'from-blue-500/20 to-liquid-card' },
+            { id: 'thor', name: 'THOR SERIES', nameTh: 'ธอร์ เทพเจ้าสายฟ้า', icon: 'fa-solid fa-hammer', accent: 'from-sky-400/20 to-liquid-card' },
+            { id: 'avengers', name: 'AVENGERS SAGA', nameTh: 'ดิ อเวนเจอร์ส', icon: 'fa-solid fa-a', accent: 'from-liquid-cyan/25 to-liquid-card' },
+            { id: 'guardians', name: 'GUARDIANS OF THE GALAXY', nameTh: 'รวมพันธุ์นักสู้พิทักษ์จักรวาล', icon: 'fa-solid fa-rocket', accent: 'from-purple-500/20 to-liquid-card' },
+            { id: 'spider-man', name: 'SPIDER-MAN SERIES', nameTh: 'สไปเดอร์-แมน', icon: 'fa-solid fa-spider', accent: 'from-rose-500/20 to-liquid-card' },
+            { id: 'ant-man', name: 'ANT-MAN SERIES', nameTh: 'แอนท์-แมน', icon: 'fa-solid fa-minimize', accent: 'from-amber-500/20 to-liquid-card' },
+            { id: 'doctor-strange', name: 'DOCTOR STRANGE SERIES', nameTh: 'จอมเวทย์มหากาฬ', icon: 'fa-solid fa-eye', accent: 'from-orange-500/20 to-liquid-card' },
+            { id: 'black-panther', name: 'BLACK PANTHER SERIES', nameTh: 'แบล็ค แพนเธอร์', icon: 'fa-solid fa-paw', accent: 'from-indigo-500/20 to-liquid-card' },
+            { id: 'captain-marvel', name: 'CAPTAIN MARVEL / THE MARVELS', nameTh: 'กัปตันมาร์เวล & เดอะมาร์เวลส์', icon: 'fa-solid fa-star', accent: 'from-cyan-500/20 to-liquid-card' },
+            { id: 'standalone', name: 'STANDALONE & FIRST ENTRIES', nameTh: 'ภาพยนตร์เดี่ยวและจุดเริ่มต้นใหม่', icon: 'fa-solid fa-layer-group', accent: 'from-slate-500/20 to-liquid-card' }
+        ];
+
+        // Complete MCU Movies Dataset (39 Movies from 2008 to 2026)
+        const mcuMovies = [
+            // PHASE 1
+            {
+                id: 1, phase: 1, saga: "The Infinity Saga", year: 2008, releaseDate: "2 พ.ค. 2008",
+                franchiseId: "iron-man", part: 1,
+                title: "Iron Man", titleTh: "มหาประลัยคนเกราะเหล็ก", director: "Jon Favreau",
+                synopsis: "โทนี่ สตาร์ค มหาเศรษฐีและนักประดิษฐ์อัจฉริยะถูกลักพาตัวและบังคับให้สร้างอาวุธทำลายล้าง แต่เขาแอบสร้างชุดเกราะเหล็กเพื่อหลบหนีออกมา และตัดสินใจใช้เทคโนโลยีนี้ในฐานะฮีโร่ 'ไอรอนแมน' เพื่อปกป้องโลก",
+                cast: ["Robert Downey Jr. (Tony Stark)", "Gwyneth Paltrow (Pepper Potts)", "Terrence Howard (James Rhodes)", "Jeff Bridges (Obadiah Stane)", "Jon Favreau (Happy Hogan)"]
+            },
+            {
+                id: 2, phase: 1, saga: "The Infinity Saga", year: 2008, releaseDate: "13 มิ.ย. 2008",
+                franchiseId: "standalone", part: 0,
+                title: "The Incredible Hulk", titleTh: "มนุษย์ตัวเขียวจอมพลัง", director: "Louis Leterrier",
+                synopsis: "บรูซ แบนเนอร์ นักวิทยาศาสตร์ที่ได้รับรังสีแกมมาจนกลายร่างเป็นอสูรกายยักษ์สีเขียวเมื่อโกรธ ต้องหลบหนีการตามล่าของกองทัพพร้อมกับค้นหาทางรักษาตนเอง ก่อนจะต้องเผชิญหน้ากับ 'อะโบมิเนชัน'",
+                cast: ["Edward Norton (Bruce Banner / Hulk)", "Liv Tyler (Betty Ross)", "Tim Roth (Emil Blonsky)", "William Hurt (General Ross)"]
+            },
+            {
+                id: 3, phase: 1, saga: "The Infinity Saga", year: 2010, releaseDate: "7 พ.ค. 2010",
+                franchiseId: "iron-man", part: 2,
+                title: "Iron Man 2", titleTh: "มหาประลัยคนเกราะเหล็ก 2", director: "Jon Favreau",
+                synopsis: "หลังเปิดเผยตัวตนว่าเป็นไอรอนแมน โทนี่ สตาร์ค ต้องเผชิญแรงกดดันจากรัฐบาลที่ต้องการชุดเกราะ ปัญหาสุขภาพจากเตาปฏิกรณ์อาร์ค และศัตรูใหม่ที่มีเทคโนโลยีเดียวกันอย่าง 'วิปแลช'",
+                cast: ["Robert Downey Jr. (Tony Stark)", "Gwyneth Paltrow (Pepper Potts)", "Don Cheadle (War Machine)", "Scarlett Johansson (Black Widow)", "Mickey Rourke (Whiplash)", "Samuel L. Jackson (Nick Fury)"]
+            },
+            {
+                id: 4, phase: 1, saga: "The Infinity Saga", year: 2011, releaseDate: "6 พ.ค. 2011",
+                franchiseId: "thor", part: 1,
+                title: "Thor", titleTh: "ธอร์ เทพเจ้าสายฟ้า", director: "Kenneth Branagh",
+                synopsis: "ธอร์ เทพเจ้าสายฟ้าผู้หยิ่งทะนงแห่งแอสการ์ด ถูกพระบิดาเนรเทศมายังโลกมนุษย์โดยไร้พลังอำนาจ เพื่อเรียนรู้ความถ่อมตน ขณะที่โลกิ น้องชายของเขาเริ่มวางแผนยึดครองบัลลังก์แอสการ์ด",
+                cast: ["Chris Hemsworth (Thor)", "Natalie Portman (Jane Foster)", "Tom Hiddleston (Loki)", "Anthony Hopkins (Odin)", "Stellan Skarsgård (Erik Selvig)"]
+            },
+            {
+                id: 5, phase: 1, saga: "The Infinity Saga", year: 2011, releaseDate: "22 ก.ค. 2011",
+                franchiseId: "captain-america", part: 1,
+                title: "Captain America: The First Avenger", titleTh: "กัปตัน อเมริกา: อเวนเจอร์ที่ 1", director: "Joe Johnston",
+                synopsis: "สตีฟ โรเจอร์ส ชายหนุ่มร่างเล็กผู้มีหัวใจกล้าหาญ อาสาเข้าร่วมโครงการซูเปอร์โซลเยอร์ในยุคสงครามโลกครั้งที่ 2 กลายเป็น 'กัปตันอเมริกา' เพื่อต่อกรกับองค์กรไฮดราและเรดสคัล",
+                cast: ["Chris Evans (Steve Rogers)", "Hayley Atwell (Peggy Carter)", "Sebastian Stan (Bucky Barnes)", "Hugo Weaving (Red Skull)", "Tommy Lee Jones (Col. Phillips)"]
+            },
+            {
+                id: 6, phase: 1, saga: "The Infinity Saga", year: 2012, releaseDate: "4 พ.ค. 2012",
+                franchiseId: "avengers", part: 1,
+                title: "The Avengers", titleTh: "ดิ อเวนเจอร์ส", director: "Joss Whedon",
+                synopsis: "นิค ฟิวรี ผู้อำนวยการหน่วยชิลด์ ต้องรวบรวมเหล่าซูเปอร์ฮีโร่ที่ไม่เคยทำงานร่วมกันมาก่อน ทั้งไอรอนแมน กัปตันอเมริกา ธอร์ ฮัลค์ แบล็ควิโดว์ และฮอว์กอาย เพื่อหยุดยั้งโลกิและกองทัพชิทอรี",
+                cast: ["Robert Downey Jr. (Iron Man)", "Chris Evans (Captain America)", "Mark Ruffalo (Hulk)", "Chris Hemsworth (Thor)", "Scarlett Johansson (Black Widow)", "Jeremy Renner (Hawkeye)", "Tom Hiddleston (Loki)"]
+            },
+
+            // PHASE 2
+            {
+                id: 7, phase: 2, saga: "The Infinity Saga", year: 2013, releaseDate: "3 พ.ค. 2013",
+                franchiseId: "iron-man", part: 3,
+                title: "Iron Man 3", titleTh: "มหาประลัยคนเกราะเหล็ก 3", director: "Shane Black",
+                synopsis: "หลังเหตุการณ์ที่นิวยอร์ก โทนี่ สตาร์ค ต้องต่อสู้กับอาการวิตกกังวล พร้อมกับเผชิญหน้ากับผู้ก่อการร้ายลึกลับ 'แมนดาริน' ที่ทำลายบ้านและทุกสิ่งที่เขารักจนต้องเริ่มต้นใหม่ด้วยสมองและสองมือ",
+                cast: ["Robert Downey Jr. (Tony Stark)", "Gwyneth Paltrow (Pepper Potts)", "Don Cheadle (War Machine)", "Guy Pearce (Aldrich Killian)", "Ben Kingsley (Trevor Slattery)"]
+            },
+            {
+                id: 8, phase: 2, saga: "The Infinity Saga", year: 2013, releaseDate: "8 พ.ย. 2013",
+                franchiseId: "thor", part: 2,
+                title: "Thor: The Dark World", titleTh: "ธอร์ เทพเจ้าสายฟ้าโลกาทมิฬ", director: "Alan Taylor",
+                synopsis: "ธอร์ต้องร่วมมือกับโลกิ น้องชายที่ไม่น่าไว้ใจ เพื่อหยุดยั้ง 'มาเลคิธ' ผู้นำดาร์กเอลฟ์ที่ต้องการใช้พลังของอีเธอร์ (Reality Stone) ดึงจักรวาลกลับสู่ความมืดมิดตลอดกาล",
+                cast: ["Chris Hemsworth (Thor)", "Natalie Portman (Jane Foster)", "Tom Hiddleston (Loki)", "Anthony Hopkins (Odin)", "Christopher Eccleston (Malekith)"]
+            },
+            {
+                id: 9, phase: 2, saga: "The Infinity Saga", year: 2014, releaseDate: "4 เม.ย. 2014",
+                franchiseId: "captain-america", part: 2,
+                title: "Captain America: The Winter Soldier", titleTh: "กัปตัน อเมริกา: มัจจุราชอหังการ", director: "Anthony & Joe Russo",
+                synopsis: "สตีฟ โรเจอร์ส ค้นพบแผนการสมคบคิดครั้งใหญ่ภายในหน่วยชิลด์ และต้องหลบหนีการไล่ล่าพร้อมกับแบล็ควิโดว์และฟอลคอน ก่อนจะต้องเผชิญหน้ากับนักฆ่าลึกลับ 'วินเทอร์โซลเยอร์'",
+                cast: ["Chris Evans (Captain America)", "Scarlett Johansson (Black Widow)", "Sebastian Stan (Winter Soldier)", "Anthony Mackie (Falcon)", "Samuel L. Jackson (Nick Fury)", "Robert Redford (Alexander Pierce)"]
+            },
+            {
+                id: 10, phase: 2, saga: "The Infinity Saga", year: 2014, releaseDate: "1 ส.ค. 2014",
+                franchiseId: "guardians", part: 1,
+                title: "Guardians of the Galaxy", titleTh: "รวมพันธุ์นักสู้พิทักษ์จักรวาล", director: "James Gunn",
+                synopsis: "ปีเตอร์ ควิลล์ จอมโจรอวกาศขโมยลูกแก้วลึกลับที่มีพลังมหาศาล ทำให้เขาต้องร่วมมือกับแก๊งตัวป่วนอย่าง กาโมร่า แดร็กซ์ ร็อคเก็ต และกรูท เพื่อปกป้องกาแล็กซีจากโรแนน",
+                cast: ["Chris Pratt (Star-Lord)", "Zoe Saldaña (Gamora)", "Dave Bautista (Drax)", "Vin Diesel (Groot)", "Bradley Cooper (Rocket)", "Lee Pace (Ronan)"]
+            },
+            {
+                id: 11, phase: 2, saga: "The Infinity Saga", year: 2015, releaseDate: "1 พ.ค. 2015",
+                franchiseId: "avengers", part: 2,
+                title: "Avengers: Age of Ultron", titleTh: "อเวนเจอร์ส: มหาศึกอัลตรอนถล่มโลก", director: "Joss Whedon",
+                synopsis: "โทนี่ สตาร์ค สร้างโปรแกรมปัญญาประดิษฐ์ 'อัลตรอน' เพื่อปกป้องโลก แต่กลับผิดพลาดเมื่ออัลตรอนตัดสินใจว่ามนุษยชาติคือภัยคุกคาม เหล่าอเวนเจอร์สจึงต้องร่วมมือกับวิชั่น สการ์เล็ตวิทช์ และควิกซิลเวอร์เพื่อหยุดยั้งมัน",
+                cast: ["Robert Downey Jr. (Iron Man)", "Chris Evans (Captain America)", "Chris Hemsworth (Thor)", "Mark Ruffalo (Hulk)", "Scarlett Johansson (Black Widow)", "Jeremy Renner (Hawkeye)", "Elizabeth Olsen (Wanda Maximoff)", "James Spader (Ultron)"]
+            },
+            {
+                id: 12, phase: 2, saga: "The Infinity Saga", year: 2015, releaseDate: "17 ก.ค. 2015",
+                franchiseId: "ant-man", part: 1,
+                title: "Ant-Man", titleTh: "มนุษย์มดมหากาฬ", director: "Peyton Reed",
+                synopsis: "สกอตต์ แลง อดีตนักโทษที่เชี่ยวชาญการโจรกรรม ได้รับเลือกจาก ดร.แฮงค์ พิม ให้สวมชุดแอนท์-แมนที่สามารถย่อขยายขนาดได้ เพื่อปฏิบัติภารกิจโจรกรรมเทคโนโลยีเยลโลว์แจ็คเก็ต",
+                cast: ["Paul Rudd (Scott Lang)", "Evangeline Lilly (Hope van Dyne)", "Michael Douglas (Hank Pym)", "Corey Stoll (Yellowjacket)", "Michael Peña (Luis)"]
+            },
+
+            // PHASE 3
+            {
+                id: 13, phase: 3, saga: "The Infinity Saga", year: 2016, releaseDate: "6 พ.ค. 2016",
+                franchiseId: "captain-america", part: 3,
+                title: "Captain America: Civil War", titleTh: "กัปตัน อเมริกา: ศึกฮีโร่ระห่ำโลก", director: "Anthony & Joe Russo",
+                synopsis: "ความเห็นที่ขัดแย้งเรื่องการควบคุมซูเปอร์ฮีโร่โดยรัฐบาล ทำให้ทีมอเวนเจอร์สแตกออกเป็นสองฝ่ายระหว่างทีมไอรอนแมนและทีมกัปตันอเมริกา พร้อมการเปิดตัวของแบล็คแพนเธอร์และสไปเดอร์-แมน",
+                cast: ["Chris Evans (Captain America)", "Robert Downey Jr. (Iron Man)", "Scarlett Johansson (Black Widow)", "Sebastian Stan (Bucky)", "Chadwick Boseman (Black Panther)", "Tom Holland (Spider-Man)"]
+            },
+            {
+                id: 14, phase: 3, saga: "The Infinity Saga", year: 2016, releaseDate: "4 พ.ย. 2016",
+                franchiseId: "doctor-strange", part: 1,
+                title: "Doctor Strange", titleTh: "จอมเวทย์มหากาฬ", director: "Scott Derrickson",
+                synopsis: "ดร.สตีเฟ่น สเตรนจ์ ศัลยแพทย์มือหนึ่งประสบอุบัติเหตุจนมือใช้งานไม่ได้ เขาเดินทางไปยังคามาร์-ทาจเพื่อหาทางรักษา และได้ค้นพบโลกแห่งเวทมนตร์และมิติคู่ขนานในฐานะจอมเวทย์ผู้พิทักษ์",
+                cast: ["Benedict Cumberbatch (Doctor Strange)", "Chiwetel Ejiofor (Mordo)", "Rachel McAdams (Christine Palmer)", "Benedict Wong (Wong)", "Tilda Swinton (Ancient One)", "Mads Mikkelsen (Kaecilius)"]
+            },
+            {
+                id: 15, phase: 3, saga: "The Infinity Saga", year: 2017, releaseDate: "5 พ.ค. 2017",
+                franchiseId: "guardians", part: 2,
+                title: "Guardians of the Galaxy Vol. 2", titleTh: "รวมพันธุ์นักสู้พิทักษ์จักรวาล 2", director: "James Gunn",
+                synopsis: "ทีมการ์เดียนส์ออกเดินทางทั่วจักรวาลและได้พบกับ 'อีโก้' พ่อแท้ๆ ของปีเตอร์ ควิลล์ ซึ่งเป็นสิ่งมีชีวิตรูปแบบดาวเคราะห์ที่มีความลับดำมืดซ่อนอยู่",
+                cast: ["Chris Pratt (Star-Lord)", "Zoe Saldaña (Gamora)", "Dave Bautista (Drax)", "Vin Diesel (Baby Groot)", "Bradley Cooper (Rocket)", "Kurt Russell (Ego)", "Karen Gillan (Nebula)"]
+            },
+            {
+                id: 16, phase: 3, saga: "The Infinity Saga", year: 2017, releaseDate: "7 ก.ค. 2017",
+                franchiseId: "spider-man", part: 1,
+                title: "Spider-Man: Homecoming", titleTh: "สไปเดอร์-แมน: โฮมคัมมิ่ง", director: "Jon Watts",
+                synopsis: "ปีเตอร์ ปาร์คเกอร์ พยายามสร้างสมดุลระหว่างชีวิตนักเรียนมัธยมกับภารกิจฮีโร่ภายใต้การดูแลของโทนี่ สตาร์ค ก่อนจะต้องพิสูจน์ตัวเองในการหยุดยั้ง 'วัลเจอร์' พ่อค้าอาวุธเอเลี่ยน",
+                cast: ["Tom Holland (Spider-Man)", "Michael Keaton (Vulture)", "Robert Downey Jr. (Tony Stark)", "Zendaya (MJ)", "Jacob Batalon (Ned)", "Marisa Tomei (Aunt May)"]
+            },
+            {
+                id: 17, phase: 3, saga: "The Infinity Saga", year: 2017, releaseDate: "3 พ.ย. 2017",
+                franchiseId: "thor", part: 3,
+                title: "Thor: Ragnarok", titleTh: "ธอร์: ศึกอวสานเทพเจ้า", director: "Taika Waititi",
+                synopsis: "ธอร์ถูกจองจำอยู่อีกฟากหนึ่งของจักรวาลโดยไร้ค้อนมโยลเนียร์ เขาต้องเอาชนะฮัลค์ในลานประลองและรวมทีมกับโลกิและวาลคิรี เพื่อกลับไปปกป้องแอสการ์ดจาก 'เฮลา' เทพีแห่งความตาย",
+                cast: ["Chris Hemsworth (Thor)", "Tom Hiddleston (Loki)", "Cate Blanchett (Hela)", "Mark Ruffalo (Hulk)", "Tessa Thompson (Valkyrie)", "Jeff Goldblum (Grandmaster)"]
+            },
+            {
+                id: 18, phase: 3, saga: "The Infinity Saga", year: 2018, releaseDate: "16 ก.พ. 2018",
+                franchiseId: "black-panther", part: 1,
+                title: "Black Panther", titleTh: "แบล็ค แพนเธอร์", director: "Ryan Coogler",
+                synopsis: "ทีชาลล่า เดินทางกลับสู่ประเทศวาคานดาเพื่อขึ้นครองราชย์เป็นกษัตริย์ แต่ต้องเผชิญหน้ากับ 'เอริค คิลมองเกอร์' ศัตรูเก่าที่ต้องการใช้เทคโนโลยีไวเบรเนียมของวาคานดาก่อสงครามทั่วโลก",
+                cast: ["Chadwick Boseman (T'Challa)", "Michael B. Jordan (Killmonger)", "Lupita Nyong'o (Nakia)", "Danai Gurira (Okoye)", "Letitia Wright (Shuri)", "Angela Bassett (Ramonda)"]
+            },
+            {
+                id: 19, phase: 3, saga: "The Infinity Saga", year: 2018, releaseDate: "27 เม.ย. 2018",
+                franchiseId: "avengers", part: 3,
+                title: "Avengers: Infinity War", titleTh: "อเวนเจอร์ส: มหาสงครามล้างจักรวาล", director: "Anthony & Joe Russo",
+                synopsis: "เหล่าอเวนเจอร์สและพันธมิตรทั่วจักรวาลต้องร่วมมือกันอย่างสุดกำลัง เพื่อหยุดยั้ง 'ธานอส' จอมวายร้ายผู้ต้องการรวบรวมอินฟินิตี้สโตนทั้ง 6 เม็ดและดีดนิ้วลบสิ่งมีชีวิตครึ่งจักรวาล",
+                cast: ["Robert Downey Jr. (Iron Man)", "Chris Evans (Captain America)", "Chris Hemsworth (Thor)", "Josh Brolin (Thanos)", "Scarlett Johansson (Black Widow)", "Benedict Cumberbatch (Doctor Strange)", "Tom Holland (Spider-Man)"]
+            },
+            {
+                id: 20, phase: 3, saga: "The Infinity Saga", year: 2018, releaseDate: "6 ก.ค. 2018",
+                franchiseId: "ant-man", part: 2,
+                title: "Ant-Man and the Wasp", titleTh: "แอนท์-แมน และ เดอะ วอสพ์", director: "Peyton Reed",
+                synopsis: "สกอตต์ แลง ต้องร่วมมือกับโฮป แวน ไดน์ (เดอะ วอสพ์) ในภารกิจบุกมิติควอนตัมเพื่อช่วยชีวิตเจเน็ต แวน ไดน์ แม่ของโฮป พร้อมรับมือกับ 'โกสต์' ศัตรูที่ทะลุผ่านวัตถุได้",
+                cast: ["Paul Rudd (Ant-Man)", "Evangeline Lilly (The Wasp)", "Michael Douglas (Hank Pym)", "Michelle Pfeiffer (Janet van Dyne)", "Hannah John-Kamen (Ghost)"]
+            },
+            {
+                id: 21, phase: 3, saga: "The Infinity Saga", year: 2019, releaseDate: "8 มี.ค. 2019",
+                franchiseId: "captain-marvel", part: 1,
+                title: "Captain Marvel", titleTh: "กัปตัน มาร์เวล", director: "Anna Boden & Ryan Fleck",
+                synopsis: "เรื่องราวในปี 1995 เมื่อ แครอล แดนเวอร์ส อดีตนักบินกองทัพอากาศ กลายเป็นหนึ่งในฮีโร่ที่ทรงพลังที่สุดในจักรวาล ท่ามกลางสงครามระหว่างชาวครีและสครัลล์",
+                cast: ["Brie Larson (Captain Marvel)", "Samuel L. Jackson (Nick Fury)", "Ben Mendelsohn (Talos)", "Jude Law (Yon-Rogg)", "Lashana Lynch (Maria Rambeau)"]
+            },
+            {
+                id: 22, phase: 3, saga: "The Infinity Saga", year: 2019, releaseDate: "26 เม.ย. 2019",
+                franchiseId: "avengers", part: 4,
+                title: "Avengers: Endgame", titleTh: "อเวนเจอร์ส: เผด็จศึก", director: "Anthony & Joe Russo",
+                synopsis: "5 ปีหลังการดีดนิ้วของธานอส เหล่าอเวนเจอร์สที่เหลือรอดวางแผนย้อนเวลาผ่านมิติควอนตัมเพื่อรวบรวมอินฟินิตี้สโตนกลับมาและนำทุกคนคืนมา นำไปสู่ศึกตัดสินครั้งยิ่งใหญ่ที่สุดของ Infinity Saga",
+                cast: ["Robert Downey Jr. (Iron Man)", "Chris Evans (Captain America)", "Chris Hemsworth (Thor)", "Mark Ruffalo (Hulk)", "Scarlett Johansson (Black Widow)", "Jeremy Renner (Hawkeye)", "Josh Brolin (Thanos)"]
+            },
+            {
+                id: 23, phase: 3, saga: "The Infinity Saga", year: 2019, releaseDate: "2 ก.ค. 2019",
+                franchiseId: "spider-man", part: 2,
+                title: "Spider-Man: Far From Home", titleTh: "สไปเดอร์-แมน: ฟาร์ ฟรอม โฮม", director: "Jon Watts",
+                synopsis: "หลังเหตุการณ์ Endgame ปีเตอร์ ปาร์คเกอร์ ออกไปทัศนศึกษาที่ยุโรปแต่ต้องถูกนิค ฟิวรี เรียกตัวให้ร่วมมือกับ 'มิสเทริโอ' เพื่อหยุดยั้งสัตว์ประหลาดเอเลเมนทัลที่กำลังถล่มโลก",
+                cast: ["Tom Holland (Spider-Man)", "Jake Gyllenhaal (Mysterio)", "Samuel L. Jackson (Nick Fury)", "Zendaya (MJ)", "Jacob Batalon (Ned)", "Jon Favreau (Happy Hogan)"]
+            },
+
+            // PHASE 4
+            {
+                id: 24, phase: 4, saga: "The Multiverse Saga", year: 2021, releaseDate: "9 ก.ค. 2021",
+                franchiseId: "standalone", part: 0,
+                title: "Black Widow", titleTh: "แบล็ค วิโดว์", director: "Cate Shortland",
+                synopsis: "นาตาชา โรมานอฟฟ์ ต้องเผชิญหน้ากับอดีตอันมืดมิดและร่วมมือกับครอบครัวสายลับรัสเซียอย่าง เยเลน่า, เรดการ์เดียน และเมลิน่า เพื่อทำลายองค์กรเรดรูมให้สิ้นซาก",
+                cast: ["Scarlett Johansson (Natasha Romanoff)", "Florence Pugh (Yelena Belova)", "David Harbour (Red Guardian)", "Rachel Weisz (Melina Vostokoff)", "Ray Winstone (Dreykov)"]
+            },
+            {
+                id: 25, phase: 4, saga: "The Multiverse Saga", year: 2021, releaseDate: "3 ก.ย. 2021",
+                franchiseId: "standalone", part: 0,
+                title: "Shang-Chi and the Legend of the Ten Rings", titleTh: "ชาง-ชี กับตำนานลับเท็นริงส์", director: "Destin Daniel Cretton",
+                synopsis: "ชาง-ชี ชายหนุ่มที่พยายามใช้ชีวิตธรรมดา ต้องกลับไปเผชิญหน้ากับอดีตและ 'เวนหวู่' พ่อแท้ๆ ผู้เป็นผู้นำองค์กรเท็นริงส์อันทรงพลังและเก่าแก่",
+                cast: ["Simu Liu (Shang-Chi)", "Awkwafina (Katy)", "Tony Leung (Wenwu)", "Meng'er Zhang (Xialing)", "Michelle Yeoh (Ying Nan)"]
+            },
+            {
+                id: 26, phase: 4, saga: "The Multiverse Saga", year: 2021, releaseDate: "5 พ.ย. 2021",
+                franchiseId: "standalone", part: 0,
+                title: "Eternals", titleTh: "ฮีโร่พลังเทพเจ้า", director: "Chloé Zhao",
+                synopsis: "กลุ่มอมนุษย์อมตะที่ซ่อนตัวอยู่บนโลกมานานกว่า 7,000 ปี ต้องกลับมารวมตัวกันอีกครั้งเพื่อปกป้องมนุษยชาติจากศัตรูโบราณ 'เดเวียนท์ส' และเปิดเผยความจริงเกี่ยวกับต้นกำเนิดของโลก",
+                cast: ["Gemma Chan (Sersi)", "Richard Madden (Ikaris)", "Angelina Jolie (Thena)", "Salma Hayek (Ajak)", "Kumail Nanjiani (Kingo)", "Kit Harington (Dane Whitman)"]
+            },
+            {
+                id: 27, phase: 4, saga: "The Multiverse Saga", year: 2021, releaseDate: "17 ธ.ค. 2021",
+                franchiseId: "spider-man", part: 3,
+                title: "Spider-Man: No Way Home", titleTh: "สไปเดอร์-แมน: โน เวย์ โฮม", director: "Jon Watts",
+                synopsis: "เมื่อตัวตนของสไปเดอร์-แมนถูกเปิดเผย ปีเตอร์ขอให้ดร.สเตรนจ์ร่ายคาถาลบความทรงจำผู้คน แต่คาถาเกิดผิดพลาดจนเปิดประตูพหุจักรวาล ดึงเหล่าวายร้ายและสไปเดอร์-แมนจากจักรวาลอื่นเข้ามายังโลกนี้",
+                cast: ["Tom Holland (Spider-Man)", "Zendaya (MJ)", "Benedict Cumberbatch (Doctor Strange)", "Tobey Maguire (Spider-Man)", "Andrew Garfield (Spider-Man)", "Willem Dafoe (Green Goblin)", "Alfred Molina (Doc Ock)"]
+            },
+            {
+                id: 28, phase: 4, saga: "The Multiverse Saga", year: 2022, releaseDate: "6 พ.ค. 2022",
+                franchiseId: "doctor-strange", part: 2,
+                title: "Doctor Strange in the Multiverse of Madness", titleTh: "จอมเวทย์มหากาฬ ในมัลติเวิร์สมหาภัย", director: "Sam Raimi",
+                synopsis: "ดร.สเตรนจ์ ต้องเดินทางข้ามมิติอันบ้าคลั่งเพื่อปกป้อง 'อเมริกา ชาเวซ' เด็กสาวผู้มีพลังเปิดประตูมิติ จากการตามล่าของสการ์เล็ตวิทช์ที่ถูกความมืดของคัมภีร์ดาร์กโฮลด์ครอบงำ",
+                cast: ["Benedict Cumberbatch (Doctor Strange)", "Elizabeth Olsen (Scarlet Witch)", "Xochitl Gomez (America Chavez)", "Benedict Wong (Wong)", "Rachel McAdams (Christine Palmer)"]
+            },
+            {
+                id: 29, phase: 4, saga: "The Multiverse Saga", year: 2022, releaseDate: "8 ก.ค. 2022",
+                franchiseId: "thor", part: 4,
+                title: "Thor: Love and Thunder", titleTh: "ธอร์: ด้วยรักและอัสนี", director: "Taika Waititi",
+                synopsis: "ธอร์ออกเดินทางค้นหาความสงบในใจ แต่ต้องกลับมาต่อสู้ร่วมกับวาลคิรี, คอร์ก และ เจน ฟอสเตอร์ (ไมตี้ ธอร์) เพื่อหยุดยั้ง 'กอร์' นักเชือดเทพเจ้าที่หมายจะกำจัดเทพทุกองค์ในจักรวาล",
+                cast: ["Chris Hemsworth (Thor)", "Natalie Portman (Mighty Thor)", "Christian Bale (Gorr)", "Tessa Thompson (Valkyrie)", "Russell Crowe (Zeus)"]
+            },
+            {
+                id: 30, phase: 4, saga: "The Multiverse Saga", year: 2022, releaseDate: "11 พ.ย. 2022",
+                franchiseId: "black-panther", part: 2,
+                title: "Black Panther: Wakanda Forever", titleTh: "แบล็ค แพนเธอร์: วาคานด้าจงเจริญ", director: "Ryan Coogler",
+                synopsis: "หลังจากการจากไปอย่างไม่มีวันกลับของกษัตริย์ทีชาลล่า ชาววาคานดาต้องต่อสู้เพื่อปกป้องประเทศจากมหาอำนาจทั่วโลกและภัยคุกคามจากอาณาจักรใต้ทะเลลึก 'ทาโลกัน' ที่นำโดย 'นามอร์'",
+                cast: ["Letitia Wright (Shuri)", "Lupita Nyong'o (Nakia)", "Danai Gurira (Okoye)", "Angela Bassett (Queen Ramonda)", "Tenoch Huerta (Namor)", "Dominique Thorne (Ironheart)"]
+            },
+
+            // PHASE 5
+            {
+                id: 31, phase: 5, saga: "The Multiverse Saga", year: 2023, releaseDate: "17 ก.พ. 2023",
+                franchiseId: "ant-man", part: 3,
+                title: "Ant-Man and the Wasp: Quantumania", titleTh: "แอนท์-แมน และ เดอะ วอสพ์: ตะลุยมิติควอนตัม", director: "Peyton Reed",
+                synopsis: "ครอบครัวแลงและแวน ไดน์ ถูกดูดเข้าไปในมิติควอนตัมอันลึกลับ และต้องเผชิญหน้ากับ 'แคง ผู้พิชิต' จอมวายร้ายแห่งกาลเวลาที่มีแผนการอันตรายต่อพหุจักรวาล",
+                cast: ["Paul Rudd (Ant-Man)", "Evangeline Lilly (The Wasp)", "Jonathan Majors (Kang)", "Kathryn Newton (Cassie Lang)", "Michelle Pfeiffer (Janet)", "Michael Douglas (Hank Pym)"]
+            },
+            {
+                id: 32, phase: 5, saga: "The Multiverse Saga", year: 2023, releaseDate: "5 พ.ค. 2023",
+                franchiseId: "guardians", part: 3,
+                title: "Guardians of the Galaxy Vol. 3", titleTh: "รวมพันธุ์นักสู้พิทักษ์จักรวาล 3", director: "James Gunn",
+                synopsis: "บทสรุปอันซาบซึ้งของทีมการ์เดียนส์ เมื่อพวกเขาต้องเสี่ยงชีวิตปฏิบัติภารกิจเพื่อช่วยร็อคเก็ต และเผชิญหน้ากับ 'ไฮ อีโวลูชันนารี' ผู้สร้างที่โหดเหี้ยมจากอดีตของร็อคเก็ต",
+                cast: ["Chris Pratt (Star-Lord)", "Zoe Saldaña (Gamora)", "Dave Bautista (Drax)", "Karen Gillan (Nebula)", "Bradley Cooper (Rocket)", "Chukwudi Iwuji (High Evolutionary)", "Will Poulter (Adam Warlock)"]
+            },
+            {
+                id: 33, phase: 5, saga: "The Multiverse Saga", year: 2023, releaseDate: "10 พ.ย. 2023",
+                franchiseId: "captain-marvel", part: 2,
+                title: "The Marvels", titleTh: "เดอะ มาร์เวลส์", director: "Nia DaCosta",
+                synopsis: "พลังของ แครอล แดนเวอร์ส, โมนิก้า แรมโบ และ กมล่า ข่าน (มิสมาร์เวล) เกิดสลับตำแหน่งกันทุกครั้งที่ใช้พลัง ทำให้ทั้งสามต้องร่วมทีมกันเพื่อกอบกู้จักรวาลจากดาร์-เบนน์",
+                cast: ["Brie Larson (Captain Marvel)", "Teyonah Parris (Monica Rambeau)", "Iman Vellani (Ms. Marvel)", "Samuel L. Jackson (Nick Fury)", "Zawe Ashton (Dar-Benn)", "Park Seo-joon (Prince Yan)"]
+            },
+            {
+                id: 34, phase: 5, saga: "The Multiverse Saga", year: 2024, releaseDate: "26 ก.ค. 2024",
+                franchiseId: "standalone", part: 0,
+                title: "Deadpool & Wolverine", titleTh: "เดดพูล & วูล์ฟเวอรีน", director: "Shawn Levy",
+                synopsis: "เวด วิลสัน (เดดพูล) ถูกองค์กร TVA ดึงตัวไปปฏิบัติภารกิจกอบกู้ไทม์ไลน์บ้านเกิด เขาจึงต้องออกตามหา 'วูล์ฟเวอรีน' จากอีกจักรวาลหนึ่งเพื่อมาร่วมมือกันในภารกิจสุดป่วนและดุเดือด",
+                cast: ["Ryan Reynolds (Deadpool)", "Hugh Jackman (Wolverine)", "Emma Corrin (Cassandra Nova)", "Matthew Macfadyen (Mr. Paradox)", "Dafne Keen (X-23)"]
+            },
+            {
+                id: 35, phase: 5, saga: "The Multiverse Saga", year: 2025, releaseDate: "14 ก.พ. 2025",
+                franchiseId: "captain-america", part: 4,
+                title: "Captain America: Brave New World", titleTh: "กัปตัน อเมริกา: ศึกฮีโร่จักรวาลใหม่", director: "Julius Onah",
+                synopsis: "แซม วิลสัน ในฐานะกัปตันอเมริกาคนใหม่ ต้องเข้าไปพัวพันกับเหตุการณ์ระดับนานาชาติหลังพบกับประธานาธิบดี แทดเดียส รอสส์ และต้องเปิดโปงแผนการร้ายรวมถึงเผชิญหน้ากับ 'เรดฮัลค์'",
+                cast: ["Anthony Mackie (Captain America)", "Harrison Ford (President Ross / Red Hulk)", "Danny Ramirez (Falcon)", "Tim Blake Nelson (The Leader)", "Giancarlo Esposito (Sidewinder)"]
+            },
+            {
+                id: 36, phase: 5, saga: "The Multiverse Saga", year: 2025, releaseDate: "2 พ.ค. 2025",
+                franchiseId: "standalone", part: 0,
+                title: "Thunderbolts*", titleTh: "ธันเดอร์โบลต์ส*", director: "Jake Schreier",
+                synopsis: "การรวมตัวของกลุ่มแอนตี้ฮีโร่และอดีตวายร้ายที่ถูกส่งไปทำภารกิจลับสุดอันตราย พวกเขาต้องร่วมมือกันเอาชีวิตรอดและเผชิญหน้ากับอดีตของตัวเอง รวมถึงพลังอันมหาศาลของ 'เซนทรี'",
+                cast: ["Florence Pugh (Yelena Belova)", "Sebastian Stan (Bucky Barnes)", "David Harbour (Red Guardian)", "Wyatt Russell (U.S. Agent)", "Hannah John-Kamen (Ghost)", "Lewis Pullman (Sentry)", "Julia Louis-Dreyfus (Valentina)"]
+            },
+
+            // PHASE 6
+            {
+                id: 37, phase: 6, saga: "The Multiverse Saga", year: 2025, releaseDate: "25 ก.ค. 2025",
+                franchiseId: "standalone", part: 0,
+                title: "The Fantastic Four: First Steps", titleTh: "แฟนแทสติก โฟร์: จุดเริ่มต้นปฐมบทใหม่", director: "Matt Shakman",
+                synopsis: "ครอบครัวซูเปอร์ฮีโร่แรกของ Marvel ในบรรยากาศโลกสไตล์เรโทร-ฟิวเจอริสติกยุค 1960s พวกเขาต้องปกป้องโลกจากผู้กลืนกินดวงดาว 'กาแลคตัส' และผู้ส่งสารอย่าง 'ซิลเวอร์ เซิร์ฟเฟอร์'",
+                cast: ["Pedro Pascal (Reed Richards)", "Vanessa Kirby (Sue Storm)", "Joseph Quinn (Johnny Storm)", "Ebon Moss-Bachrach (Ben Grimm)", "Ralph Ineson (Galactus)", "Julia Garner (Silver Surfer)"]
+            },
+            {
+                id: 38, phase: 6, saga: "The Multiverse Saga", year: 2026, releaseDate: "31 ก.ค. 2026",
+                franchiseId: "spider-man", part: 4,
+                title: "Spider-Man: Brand New Day", titleTh: "สไปเดอร์-แมน: แบรนด์ นิว เดย์", director: "Destin Daniel Cretton",
+                synopsis: "บทใหม่ของ ปีเตอร์ ปาร์คเกอร์ หลังเหตุการณ์ที่ทุกคนบนโลกลืมตัวตนของเขา เขาต้องเริ่มต้นชีวิตใหม่ในฐานะสไปเดอร์-แมนอย่างโดดเดี่ยว พร้อมรับมือกับภัยคุกคามครั้งใหม่ในมหานครนิวยอร์ก",
+                cast: ["Tom Holland (Peter Parker / Spider-Man)", "Zendaya (MJ)", "Jacob Batalon (Ned Leeds)", "Sadie Sink (บทบาทที่ยังเป็นความลับ)"]
+            },
+            {
+                id: 39, phase: 6, saga: "The Multiverse Saga", year: 2026, releaseDate: "18 ธ.ค. 2026",
+                franchiseId: "avengers", part: 5,
+                title: "Avengers: Doomsday", titleTh: "อเวนเจอร์ส: ดูมส์เดย์", director: "Anthony & Joe Russo",
+                synopsis: "มหาศึกครั้งยิ่งใหญ่แห่ง Multiverse Saga เมื่อเหล่าอเวนเจอร์ส ทีมแฟนแทสติก โฟร์ และฮีโร่จากทั่วทุกจักรวาลต้องผนึกกำลังกันเพื่อเผชิญหน้ากับวายร้ายคนใหม่ที่อันตรายที่สุด 'ด็อกเตอร์ ดูม'",
+                cast: ["Robert Downey Jr. (Doctor Doom)", "Pedro Pascal (Mister Fantastic)", "Vanessa Kirby (Invisible Woman)", "Joseph Quinn (Human Torch)", "Ebon Moss-Bachrach (The Thing)", "Anthony Mackie (Captain America)", "Benedict Cumberbatch (Doctor Strange)"]
+            }
+        ];
+
+        // App State
+        let currentView = 'franchises'; // 'franchises', 'all', 'timeline'
+        let currentPhase = 'all';
+        let searchQuery = '';
+        let activeMovieId = null;
+
+        // DOM References
+        const viewContainer = document.getElementById('viewContainer');
+        const subFilterBar = document.getElementById('subFilterBar');
+        const emptyState = document.getElementById('emptyState');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const desktopResultCount = document.getElementById('desktopResultCount');
+        const mobileResultBadge = document.getElementById('mobileResultBadge');
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const phaseButtons = document.querySelectorAll('.phase-btn');
+
+        // Modal Elements
+        const movieModal = document.getElementById('movieModal');
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const sequelNavRow = document.getElementById('sequelNavRow');
+        const prevSequelBtn = document.getElementById('prevSequelBtn');
+        const nextSequelBtn = document.getElementById('nextSequelBtn');
+        const prevGlobalBtn = document.getElementById('prevGlobalBtn');
+        const nextGlobalBtn = document.getElementById('nextGlobalBtn');
+
+        // Filter Helper
+        function getFilteredMovies() {
+            const q = searchQuery.trim().toLowerCase();
+            return mcuMovies.filter(movie => {
+                const matchPhase = (currentView === 'franchises') || currentPhase === 'all' || movie.phase.toString() === currentPhase;
+                if (!q) return matchPhase;
+                const fr = franchiseDefinitions.find(f => f.id === movie.franchiseId);
+                return matchPhase && (
+                    movie.title.toLowerCase().includes(q) ||
+                    movie.titleTh.toLowerCase().includes(q) ||
+                    movie.year.toString().includes(q) ||
+                    movie.director.toLowerCase().includes(q) ||
+                    movie.cast.some(c => c.toLowerCase().includes(q)) ||
+                    (fr && (fr.name.toLowerCase().includes(q) || fr.nameTh.toLowerCase().includes(q)))
+                );
+            });
+        }
+
+        function switchView(view) {
+            currentView = view;
+            navTabs.forEach(tab => {
+                if (tab.dataset.view === view) {
+                    tab.className = 'nav-tab shrink-0 px-4 py-2 rounded text-xs sm:text-sm font-tech font-bold tracking-wider uppercase transition-all flex items-center gap-2 border border-liquid-cyan bg-liquid-cyan/15 text-white shadow-[0_0_12px_rgba(0,168,232,0.2)]';
+                } else {
+                    tab.className = 'nav-tab shrink-0 px-4 py-2 rounded text-xs sm:text-sm font-tech font-bold tracking-wider uppercase transition-all flex items-center gap-2 border border-transparent text-liquid-muted hover:text-white hover:bg-liquid-card';
+                }
+            });
+
+            if (view === 'franchises') {
+                subFilterBar.classList.add('hidden');
+            } else {
+                subFilterBar.classList.remove('hidden');
+            }
+            render();
+        }
+
+        function scrollToMain() {
+            document.getElementById('mainContent').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetAll() {
+            searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            currentPhase = 'all';
+            updatePhaseButtons();
+            render();
+        }
+
+        function updatePhaseButtons() {
+            phaseButtons.forEach(btn => {
+                if (btn.dataset.phase === currentPhase) {
+                    btn.className = 'phase-btn active shrink-0 px-3.5 py-1 rounded-sm text-xs font-tech font-bold tracking-wider uppercase transition-all bg-liquid-cyan text-liquid-bg';
+                } else {
+                    btn.className = 'phase-btn shrink-0 px-3.5 py-1 rounded-sm text-xs font-tech font-bold tracking-wider uppercase transition-all bg-liquid-card text-liquid-muted border border-liquid-border hover:border-liquid-cyan hover:text-white';
+                }
+            });
+        }
+
+        // Main Render Dispatcher
+        function render() {
+            const filtered = getFilteredMovies();
+            desktopResultCount.textContent = `SHOWING ${filtered.length} / ${mcuMovies.length}`;
+            mobileResultBadge.textContent = `${filtered.length} FILMS`;
+
+            if (filtered.length === 0) {
+                viewContainer.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            if (currentView === 'franchises') {
+                renderFranchisesView(filtered);
+            } else if (currentView === 'all') {
+                renderGridView(filtered);
+            } else {
+                renderTimelineView(filtered);
+            }
+        }
+
+        // VIEW 1: FRANCHISES & SEQUELS (Horizontal connected rows)
+        function renderFranchisesView(filteredMovies) {
+            const sectionsHtml = franchiseDefinitions.map(fr => {
+                const items = filteredMovies.filter(m => m.franchiseId === fr.id);
+                if (items.length === 0) return '';
+
+                const isStandalone = fr.id === 'standalone';
+                const totalBadge = isStandalone
+                    ? `${items.length} FILMS`
+                    : `${items.length} ${items.length > 1 ? 'PARTS' : 'PART'}`;
+
+                if (isStandalone) {
+                    return `
+                        <section class="mb-12">
+                            <div class="flex items-center justify-between border-b border-liquid-border pb-3 mb-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded bg-liquid-card border border-liquid-cyan/50 text-liquid-cyan flex items-center justify-center text-sm">
+                                        <i class="${fr.icon}"></i>
+                                    </div>
+                                    <div>
+                                        <h2 class="font-display font-bold text-2xl text-white uppercase tracking-wide leading-none">${fr.name}</h2>
+                                        <p class="text-xs text-liquid-muted mt-0.5">${fr.nameTh}</p>
+                                    </div>
+                                </div>
+                                <span class="font-tech font-bold text-xs px-2.5 py-1 rounded-sm bg-liquid-card border border-liquid-border text-liquid-cyan tracking-widest">${totalBadge}</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                ${items.map(movie => buildCompactMovieCard(movie, 'STANDALONE')).join('')}
+                            </div>
+                        </section>
+                    `;
+                }
+
+                // Connected Sequel Row
+                return `
+                    <section class="mb-12">
+                        <div class="flex items-center justify-between border-b border-liquid-border pb-3 mb-5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded bg-liquid-cyan/15 border border-liquid-cyan/50 text-liquid-cyan flex items-center justify-center text-sm shadow-[0_0_12px_rgba(0,168,232,0.2)]">
+                                    <i class="${fr.icon}"></i>
+                                </div>
+                                <div>
+                                    <h2 class="font-display font-bold text-2xl text-white uppercase tracking-wide leading-none">${fr.name}</h2>
+                                    <p class="text-xs text-liquid-muted mt-0.5">${fr.nameTh}</p>
+                                </div>
+                            </div>
+                            <span class="font-tech font-bold text-xs px-2.5 py-1 rounded-sm bg-liquid-cyan/10 border border-liquid-cyan/40 text-liquid-cyan tracking-widest">${totalBadge}</span>
+                        </div>
+
+                        <div class="flex items-stretch gap-3 overflow-x-auto pb-4 hide-scrollbar">
+                            ${items.map((movie, idx) => `
+                                <div class="flex items-center shrink-0">
+                                    <div class="w-[260px] sm:w-[275px] h-full">
+                                        ${buildCompactMovieCard(movie, `PART 0${movie.part}`)}
+                                    </div>
+                                    ${idx < items.length - 1 ? `
+                                        <div class="flex items-center justify-center px-2 text-liquid-cyan/80 shrink-0">
+                                            <div class="w-6 h-0.5 bg-liquid-cyan/50"></div>
+                                            <i class="fa-solid fa-chevron-right text-xs -ml-1"></i>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+
+            viewContainer.innerHTML = sectionsHtml;
+        }
+
+        function buildCompactMovieCard(movie, labelText) {
+            const is2026 = movie.year === 2026;
+            return `
+                <article onclick="openModal(${movie.id})" class="tl-card cursor-pointer h-full flex flex-col justify-between p-4 sm:p-5 group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="font-tech font-bold text-[11px] tracking-widest px-2 py-0.5 rounded-sm bg-liquid-cyan text-liquid-bg uppercase">
+                                ${labelText}
+                            </span>
+                            <span class="font-tech font-bold text-xs ${is2026 ? 'text-liquid-gold' : 'text-liquid-muted'}">
+                                ${is2026 ? '★ 2026' : movie.year}
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white uppercase tracking-wide group-hover:text-liquid-cyan transition-colors line-clamp-1">
+                            ${movie.title}
+                        </h3>
+                        <p class="text-xs text-liquid-muted mt-0.5 line-clamp-1">${movie.titleTh}</p>
+                        <p class="text-xs text-zinc-300/90 mt-3 line-clamp-3 font-light leading-relaxed">
+                            ${movie.synopsis}
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-liquid-border/70 flex items-center justify-between text-[11px] font-tech font-bold tracking-wider uppercase">
+                        <span class="text-liquid-muted">PHASE ${movie.phase} • #${String(movie.id).padStart(2, '0')}</span>
+                        <span class="text-liquid-cyan group-hover:translate-x-1 transition-transform">DETAILS <i class="fa-solid fa-arrow-right text-[9px] ml-0.5"></i></span>
+                    </div>
+                </article>
+            `;
+        }
+
+        // VIEW 2: ALL MOVIES (Grid View)
+        function renderGridView(filteredMovies) {
+            viewContainer.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    ${filteredMovies.map(movie => {
+                        const fr = franchiseDefinitions.find(f => f.id === movie.franchiseId);
+                        const partLabel = movie.part > 0 ? `PART 0${movie.part}` : 'STANDALONE';
+                        return `
+                            <article onclick="openModal(${movie.id})" class="tl-card cursor-pointer p-5 flex flex-col justify-between group">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="font-tech font-bold text-xs px-2 py-0.5 rounded-sm bg-liquid-bg border border-liquid-border text-white">#${String(movie.id).padStart(2, '0')}</span>
+                                            <span class="font-tech font-bold text-[11px] px-2 py-0.5 rounded-sm bg-liquid-cyan/15 border border-liquid-cyan/40 text-liquid-cyan uppercase">PHASE ${movie.phase}</span>
+                                        </div>
+                                        <span class="font-tech font-bold text-xs ${movie.year === 2026 ? 'text-liquid-gold' : 'text-liquid-muted'}">${movie.releaseDate}</span>
+                                    </div>
+                                    <div class="text-[10px] font-tech font-bold tracking-widest text-liquid-muted uppercase mb-1">
+                                        ${fr ? fr.name : ''} • ${partLabel}
+                                    </div>
+                                    <h3 class="font-display font-bold text-2xl text-white uppercase tracking-wide group-hover:text-liquid-cyan transition-colors line-clamp-1">${movie.title}</h3>
+                                    <p class="text-xs text-liquid-muted mb-3 line-clamp-1">${movie.titleTh}</p>
+                                    <p class="text-sm text-zinc-300/90 line-clamp-3 font-light leading-relaxed">${movie.synopsis}</p>
+                                </div>
+                                <div class="mt-5 pt-3 border-t border-liquid-border/70 flex items-center justify-between text-xs">
+                                    <span class="text-liquid-muted"><i class="fa-solid fa-users text-liquid-cyan mr-1"></i> ${movie.cast.length} นักแสดง</span>
+                                    <span class="font-tech font-bold tracking-wider text-liquid-cyan uppercase group-hover:text-white transition-colors">
+                                        ดูข้อมูล <i class="fa-solid fa-chevron-right text-[10px] ml-0.5"></i>
+                                    </span>
+                                </div>
+                            </article>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        // VIEW 3: TIMELINE (Esports Tournament Match History Style)
+        function renderTimelineView(filteredMovies) {
+            viewContainer.innerHTML = `
+                <div class="relative max-w-4xl mx-auto space-y-5 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-liquid-cyan before:via-liquid-border before:to-liquid-gold">
+                    ${filteredMovies.map((movie, idx) => {
+                        const isEven = idx % 2 === 0;
+                        const label = movie.part > 0 ? `PART 0${movie.part}` : 'STANDALONE';
+                        return `
+                            <div class="relative flex items-center justify-between md:justify-normal ${isEven ? 'md:flex-row-reverse' : ''} group">
+                                <div class="flex items-center justify-center w-10 h-10 rounded-sm border-2 border-liquid-cyan bg-liquid-bg text-liquid-cyan font-display font-bold text-sm shadow-[0_0_12px_rgba(0,168,232,0.3)] shrink-0 md:order-1 ${isEven ? 'md:-translate-x-1/2' : 'md:translate-x-1/2'} z-10 group-hover:bg-liquid-cyan group-hover:text-liquid-bg transition-all">
+                                    ${String(movie.id).padStart(2, '0')}
+                                </div>
+                                <div onclick="openModal(${movie.id})" class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] tl-card cursor-pointer p-4 sm:p-5">
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span class="font-tech font-bold text-[11px] tracking-widest px-2 py-0.5 rounded-sm bg-liquid-cyan/15 text-liquid-cyan border border-liquid-cyan/30 uppercase">
+                                            PHASE ${movie.phase} • ${label}
+                                        </span>
+                                        <span class="font-tech font-bold text-xs text-liquid-gold">${movie.releaseDate}</span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-xl text-white uppercase tracking-wide group-hover:text-liquid-cyan transition-colors">${movie.title}</h3>
+                                    <p class="text-xs text-liquid-muted mb-2">${movie.titleTh}</p>
+                                    <p class="text-xs text-zinc-300/90 line-clamp-2 font-light">${movie.synopsis}</p>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        // MODAL LOGIC
+        function openModal(movieId) {
+            const globalIdx = mcuMovies.findIndex(m => m.id === movieId);
+            if (globalIdx === -1) return;
+            activeMovieId = movieId;
+            const movie = mcuMovies[globalIdx];
+            const fr = franchiseDefinitions.find(f => f.id === movie.franchiseId);
+
+            // Populate Info
+            document.getElementById('modalOrderBadge').textContent = `#${String(movie.id).padStart(2, '0')}`;
+            document.getElementById('modalPhaseBadge').textContent = `PHASE ${movie.phase}`;
+            document.getElementById('modalTitle').textContent = movie.title;
+            document.getElementById('modalTitleTh').textContent = movie.titleTh;
+            document.getElementById('modalDate').textContent = movie.releaseDate;
+            document.getElementById('modalDirector').textContent = movie.director;
+            document.getElementById('modalSaga').textContent = movie.saga;
+            document.getElementById('modalSynopsis').textContent = movie.synopsis;
+
+            // Cast List
+            document.getElementById('modalCast').innerHTML = movie.cast.map(member => {
+                const match = member.match(/^(.*?)\s*\((.*?)\)$/);
+                const actor = match ? match[1] : member;
+                const role = match ? match[2] : '';
+                return `
+                    <div class="flex items-center gap-3 p-2.5 rounded-sm bg-liquid-bg border border-liquid-border">
+                        <div class="w-8 h-8 rounded-sm bg-liquid-cyan/15 border border-liquid-cyan/40 text-liquid-cyan font-display font-bold text-sm flex items-center justify-center shrink-0">
+                            ${actor.charAt(0)}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-sm font-medium text-white truncate">${actor}</div>
+                            ${role ? `<div class="text-[11px] text-liquid-muted truncate">${role}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Franchise Sequel Logic
+            const franchiseBadge = document.getElementById('modalFranchiseBadge');
+            if (movie.franchiseId !== 'standalone') {
+                const sameSeries = mcuMovies.filter(m => m.franchiseId === movie.franchiseId).sort((a, b) => a.part - b.part);
+                const partIdx = sameSeries.findIndex(m => m.id === movie.id);
+                franchiseBadge.textContent = `ภาคที่ ${partIdx + 1} จาก ${sameSeries.length} ใน ${fr.nameTh}`;
+                franchiseBadge.className = 'font-sans text-xs px-2.5 py-0.5 rounded-sm bg-liquid-bg text-liquid-gold border border-liquid-gold/40 font-medium';
+
+                sequelNavRow.classList.remove('hidden');
+                sequelNavRow.classList.add('grid');
+
+                const prevSeq = partIdx > 0 ? sameSeries[partIdx - 1] : null;
+                const nextSeq = partIdx < sameSeries.length - 1 ? sameSeries[partIdx + 1] : null;
+
+                prevSequelBtn.disabled = !prevSeq;
+                document.getElementById('prevSequelTitle').textContent = prevSeq ? prevSeq.title : 'ไม่มีภาคก่อนหน้า';
+                prevSequelBtn.onclick = () => prevSeq && openModal(prevSeq.id);
+
+                nextSequelBtn.disabled = !nextSeq;
+                document.getElementById('nextSequelTitle').textContent = nextSeq ? nextSeq.title : 'ไม่มีภาคถัดไป';
+                nextSequelBtn.onclick = () => nextSeq && openModal(nextSeq.id);
+            } else {
+                franchiseBadge.textContent = 'ภาพยนตร์เดี่ยว (Standalone)';
+                franchiseBadge.className = 'font-sans text-xs px-2.5 py-0.5 rounded-sm bg-liquid-bg text-liquid-muted border border-liquid-border font-medium';
+                sequelNavRow.classList.add('hidden');
+                sequelNavRow.classList.remove('grid');
+            }
+
+            // Global Timeline Nav
+            prevGlobalBtn.disabled = globalIdx <= 0;
+            prevGlobalBtn.onclick = () => globalIdx > 0 && openModal(mcuMovies[globalIdx - 1].id);
+            nextGlobalBtn.disabled = globalIdx >= mcuMovies.length - 1;
+            nextGlobalBtn.onclick = () => globalIdx < mcuMovies.length - 1 && openModal(mcuMovies[globalIdx + 1].id);
+
+            movieModal.classList.remove('hidden');
+            movieModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            movieModal.classList.add('hidden');
+            movieModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Event Listeners
+        navTabs.forEach(tab => tab.addEventListener('click', () => switchView(tab.dataset.view)));
+        phaseButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentPhase = btn.dataset.phase;
+                updatePhaseButtons();
+                render();
+            });
+        });
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', !searchQuery);
+            render();
+        });
+        clearSearchBtn.addEventListener('click', () => {
+            searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            searchInput.focus();
+            render();
+        });
+        closeModalBtn.addEventListener('click', closeModal);
+        modalBackdrop.addEventListener('click', closeModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !movieModal.classList.contains('hidden')) closeModal();
+        });
+
+        // Initial Render
+        render();
+    </script>
+</body>
+</html>
