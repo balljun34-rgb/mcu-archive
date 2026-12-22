@@ -1,0 +1,8 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Static HTML site: no framework, package manager or dependencies.
+# The page isn't named index.html, so the build copies the site folder to dist/
+# and renames the page there. The source file stays as it is.
+[build]
+  command = "rm -rf dist && cp -r mcu-archive dist && mv 'dist/New Text Document (2).html' dist/index.html"
+  publish = "dist"
